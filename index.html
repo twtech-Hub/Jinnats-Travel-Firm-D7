@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jinnat's Travel Firm — Bangladesh's Soulful Travel Partner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+<style>
+:root {
+  --forest: #1e3f32;
+  --forest-light: #2a5444;
+  --forest-dark: #0f2318;
+  --yellow: #eab308;
+  --yellow-light: #fef08a;
+  --clay: #c46a48;
+  --clay-light: #e8896a;
+  --cream: #faf6ef;
+  --warm-white: #fdf9f4;
+  --ink: #1a1208;
+  --muted: #6b7c6e;
+  --glass: rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.12);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ===== PAGE LOADER ===== */
+#loader {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--forest-dark);
+  display: flex; align-items: center; justify-content: center; flex-direction: column;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+#loader.hidden { opacity: 0; visibility: hidden; }
+.loader-logo {
+  font-size: 2.5rem; font-weight: 900; color: #fff; letter-spacing: -0.03em;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+.loader-logo span { color: var(--yellow); }
+.loader-bar {
+  width: 120px; height: 3px; background: rgba(255,255,255,0.1);
+  border-radius: 2px; margin-top: 1.5rem; overflow: hidden;
+}
+.loader-fill {
+  height: 100%; width: 0; background: var(--yellow);
+  border-radius: 2px; animation: loadfill 1.8s ease-out forwards;
+}
+@keyframes loadfill { to { width: 100%; } }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.6} }
+
+/* ===== FLOATING SIDE DOCK ===== */
+#side-dock {
+  position: fixed; left: 1.25rem; top: 50%; transform: translateY(-50%);
+  z-index: 900; display: flex; flex-direction: column; gap: 0.4rem;
+  background: rgba(15,35,24,0.92); backdrop-filter: blur(12px);
+  border-radius: 2rem; padding: 0.9rem 0.55rem;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+.dock-item {
+  position: relative; width: 2.4rem; height: 2.4rem;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; cursor: pointer; transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  color: rgba(255,255,255,0.4);
+}
+.dock-item:hover, .dock-item.active {
+  background: var(--yellow); color: var(--forest-dark);
+  transform: scale(1.2); box-shadow: 0 4px 16px rgba(234,179,8,0.4);
+}
+.dock-label {
+  position: absolute; left: 3.2rem;
+  background: var(--forest-dark); color: #fff; border: 1px solid var(--glass-border);
+  font-size: 0.68rem; font-weight: 600; white-space: nowrap;
+  padding: 0.28rem 0.7rem; border-radius: 2rem; opacity: 0; pointer-events: none;
+  transition: opacity 0.2s; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.dock-item:hover .dock-label { opacity: 1; }
+
+/* ===== BOTTOM PILL (Mobile) ===== */
+#bottom-pill {
+  display: none; position: fixed; bottom: 1rem; left: 50%;
+  transform: translateX(-50%); z-index: 900;
+  background: rgba(15,35,24,0.95); backdrop-filter: blur(16px);
+  border-radius: 3rem; padding: 0.6rem 1rem; gap: 0.2rem;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+}
+.pill-item {
+  width: 2.2rem; height: 2.2rem; display: flex; align-items: center;
+  justify-content: center; border-radius: 50%; cursor: pointer;
+  transition: all 0.3s ease; color: rgba(255,255,255,0.45); font-size: 1rem;
+}
+.pill-item:hover, .pill-item.active { background: var(--yellow); color: var(--forest-dark); }
+
+@media (max-width: 768px) {
+  #side-dock { display: none; }
+  #bottom-pill { display: flex; }
+}
+
+/* ===== GLOBAL SECTION ===== */
+section {
+  min-height: 100vh; padding: 5rem 3rem 5rem 5.5rem; position: relative; overflow: hidden;
+}
+@media (max-width: 768px) {
+  section { padding: 4rem 1.25rem 7rem 1.25rem; }
+}
+
+.section-tag {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--clay);
+  background: rgba(196,106,72,0.1); border: 1px solid rgba(196,106,72,0.2);
+  padding: 0.3rem 0.9rem; border-radius: 2rem; margin-bottom: 1rem;
+}
+.section-title {
+  font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; line-height: 1.05;
+  color: var(--forest-dark); letter-spacing: -0.02em;
+}
+.section-title .accent { color: var(--clay); }
+.section-title .italic { font-family: 'Playfair Display', serif; font-style: italic; }
+
+/* ===== BUTTONS ===== */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  background: var(--yellow); color: var(--forest-dark);
+  font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.9rem;
+  padding: 0.8rem 1.8rem; border-radius: 3rem; border: none; cursor: pointer;
+  transition: all 0.3s ease; text-decoration: none; letter-spacing: 0.01em;
+  box-shadow: 0 4px 20px rgba(234,179,8,0.3);
+}
+.btn-primary:hover {
+  background: #fff; transform: translateY(-3px); box-shadow: 0 8px 30px rgba(234,179,8,0.4);
+}
+.btn-dark {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.8);
+  font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 0.9rem;
+  padding: 0.8rem 1.8rem; border-radius: 3rem;
+  border: 1px solid rgba(255,255,255,0.18); cursor: pointer;
+  transition: all 0.3s ease; text-decoration: none; backdrop-filter: blur(8px);
+}
+.btn-dark:hover { background: rgba(255,255,255,0.15); color: #fff; transform: translateY(-2px); }
+
+/* ===== HERO ===== */
+#hero {
+  background: var(--forest-dark); min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+  padding: 0; overflow: hidden;
+}
+@media (max-width: 900px) {
+  #hero { grid-template-columns: 1fr; }
+}
+
+.hero-left {
+  padding: 5rem 3rem 5rem 5.5rem; position: relative; z-index: 2;
+}
+@media (max-width: 768px) {
+  .hero-left { padding: 5rem 1.5rem 3rem 1.5rem; }
+}
+
+.hero-right {
+  position: relative; height: 100vh; overflow: hidden;
+}
+@media (max-width: 900px) { .hero-right { display: none; } }
+
+.hero-img-main {
+  width: 100%; height: 100%; object-fit: cover; opacity: 0.7;
+  filter: saturate(1.1);
+}
+.hero-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, var(--forest-dark) 0%, transparent 60%),
+              linear-gradient(to top, var(--forest-dark) 0%, transparent 40%);
+}
+
+.hero-floating-card {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  background: rgba(15,35,24,0.85); backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border); border-radius: 1.25rem;
+  padding: 1.1rem 1.5rem; width: calc(100% - 3rem);
+  display: flex; align-items: center; gap: 1rem;
+}
+.hero-card-img {
+  width: 56px; height: 56px; border-radius: 0.75rem; object-fit: cover; flex-shrink: 0;
+}
+
+.hero-noise {
+  position: absolute; inset: 0; opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 1;
+}
+.hero-glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 30% 60%, rgba(234,179,8,0.06) 0%, transparent 55%),
+              radial-gradient(ellipse at 80% 20%, rgba(196,106,72,0.08) 0%, transparent 50%);
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: rgba(234,179,8,0.12); border: 1px solid rgba(234,179,8,0.25);
+  color: var(--yellow); font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.38rem 1rem; border-radius: 2rem; margin-bottom: 1.75rem;
+}
+.hero-title {
+  font-size: clamp(2.8rem, 5.5vw, 5.5rem); font-weight: 900; line-height: 0.97;
+  color: #fff; letter-spacing: -0.03em; margin-bottom: 1.4rem;
+}
+.hero-title .italic-accent { font-family: 'Playfair Display', serif; font-style: italic; color: var(--yellow); }
+.hero-title .clay { color: var(--clay-light); }
+.hero-sub {
+  font-size: 1rem; color: rgba(255,255,255,0.45); max-width: 420px;
+  line-height: 1.65; margin-bottom: 2.2rem; font-weight: 400;
+}
+.hero-btns { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+.hero-stats {
+  display: flex; gap: 2rem; margin-top: 3rem;
+  padding-top: 1.75rem; border-top: 1px solid rgba(255,255,255,0.07);
+}
+.stat-num { font-size: 1.8rem; font-weight: 900; color: #fff; line-height: 1; }
+.stat-label { font-size: 0.68rem; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.2rem; }
+
+/* ===== STATUS BAR ===== */
+#status-bar {
+  background: linear-gradient(90deg, var(--forest), var(--forest-light));
+  color: #fff; padding: 0.8rem 2rem 0.8rem 5.5rem;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+  font-size: 0.8rem; border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+@media (max-width: 768px) { #status-bar { padding: 0.8rem 1.25rem; } }
+.status-pulse { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 0.4rem; }
+.open .status-pulse { background: #4ade80; box-shadow: 0 0 0 3px rgba(74,222,128,0.2); animation: blink 2s infinite; }
+.closed .status-pulse { background: #f87171; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+/* ===== MOOD SECTION ===== */
+#mood { background: var(--warm-white); }
+
+.mood-chips { display: flex; gap: 0.75rem; margin: 1.75rem 0; flex-wrap: wrap; }
+.mood-chip {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.65rem 1.4rem; border-radius: 3rem;
+  border: 2px solid #e0ddd8; background: #fff;
+  font-family: 'Outfit', sans-serif; font-size: 0.88rem; font-weight: 600;
+  cursor: pointer; transition: all 0.3s ease; color: var(--ink);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.mood-chip:hover { border-color: var(--forest); box-shadow: 0 4px 16px rgba(30,63,50,0.12); }
+.mood-chip.active-peace { background: var(--forest); border-color: var(--forest); color: #fff; box-shadow: 0 4px 20px rgba(30,63,50,0.3); }
+.mood-chip.active-adventure { background: var(--clay); border-color: var(--clay); color: #fff; box-shadow: 0 4px 20px rgba(196,106,72,0.3); }
+.mood-chip.active-spiritual { background: var(--yellow); border-color: var(--yellow); color: var(--forest-dark); box-shadow: 0 4px 20px rgba(234,179,8,0.35); }
+
+.mood-card {
+  display: flex; max-width: 820px; border-radius: 1.5rem; overflow: hidden;
+  box-shadow: 0 12px 50px rgba(0,0,0,0.12); opacity: 0;
+  transform: translateY(24px); transition: opacity 0.5s ease, transform 0.5s ease;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+.mood-card.visible { opacity: 1; transform: translateY(0); }
+.mood-card-img {
+  width: 320px; flex-shrink: 0; position: relative; overflow: hidden;
+}
+.mood-card-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.mood-card:hover .mood-card-img img { transform: scale(1.05); }
+@media (max-width: 680px) { .mood-card { flex-direction: column; } .mood-card-img { width: 100%; height: 220px; } }
+.mood-card-body { padding: 2rem 2.25rem; background: #fff; display: flex; flex-direction: column; justify-content: center; }
+.mood-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 0.5rem; }
+.mood-title { font-size: 1.75rem; font-weight: 800; margin-bottom: 0.6rem; color: var(--forest-dark); line-height: 1.1; }
+.mood-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.25rem; }
+.mood-price { font-size: 1.4rem; font-weight: 900; color: var(--clay); }
+.mood-price small { font-size: 0.75rem; font-weight: 400; color: var(--muted); }
+
+/* ===== DESTINATIONS ===== */
+#destinations { background: var(--cream); }
+
+.bento { display: grid; grid-template-columns: repeat(4,1fr); gap: 0.9rem; margin-top: 2.5rem; max-width: 1080px; }
+@media (max-width: 900px) { .bento { grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 480px) { .bento { grid-template-columns: 1fr; } }
+
+.bento-tile {
+  position: relative; border-radius: 1.1rem; overflow: hidden;
+  cursor: pointer; min-height: 200px;
+  display: flex; align-items: flex-end;
+  transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+.bento-tile:hover { transform: translateY(-6px) scale(1.01); box-shadow: 0 16px 40px rgba(0,0,0,0.25); }
+.bento-tile:nth-child(1) { grid-column: span 2; grid-row: span 2; min-height: 380px; }
+.bento-tile:nth-child(4) { grid-column: span 2; }
+@media (max-width: 900px) {
+  .bento-tile:nth-child(1) { grid-column: span 2; min-height: 280px; }
+  .bento-tile:nth-child(4) { grid-column: span 1; }
+}
+@media (max-width: 480px) {
+  .bento-tile:nth-child(n) { grid-column: span 1; grid-row: span 1; min-height: 180px; }
+}
+
+.bento-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.bento-tile:hover img { transform: scale(1.07); }
+.bento-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.1) 55%, transparent 100%); }
+.bento-info { position: relative; z-index: 1; padding: 1.1rem 1.25rem; color: #fff; width: 100%; }
+.bento-country { font-size: 1.1rem; font-weight: 800; line-height: 1.1; }
+.bento-price { font-size: 0.78rem; opacity: 0.75; margin-top: 0.15rem; }
+.bento-badge {
+  position: absolute; top: 0.75rem; left: 0.75rem; z-index: 2;
+  background: var(--yellow); color: var(--forest-dark);
+  font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.2rem 0.6rem; border-radius: 2rem;
+}
+
+/* ===== HAJJ ===== */
+#hajj { background: var(--forest-dark); color: #fff; }
+
+.hajj-hero-img {
+  position: absolute; right: 0; top: 0; bottom: 0; width: 42%;
+  opacity: 0.18; overflow: hidden;
+}
+.hajj-hero-img img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 768px) { .hajj-hero-img { display: none; } }
+
+.hajj-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.1rem; margin-top: 2.25rem; max-width: 960px; }
+@media (max-width: 768px) { .hajj-grid { grid-template-columns: 1fr; } }
+
+.hajj-card {
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 1.2rem; overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+}
+.hajj-card:hover { background: rgba(234,179,8,0.08); border-color: rgba(234,179,8,0.25); transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.3); }
+.hajj-card-img { height: 140px; width: 100%; object-fit: cover; opacity: 0.7; filter: saturate(0.8); }
+.hajj-card-body { padding: 1.25rem; }
+.hajj-icon { width: 2.5rem; height: 2.5rem; background: rgba(234,179,8,0.12); border: 1px solid rgba(234,179,8,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 0.85rem; font-size: 1.1rem; }
+.hajj-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; }
+.hajj-card p { font-size: 0.8rem; color: rgba(255,255,255,0.5); line-height: 1.55; }
+.hajj-price { font-size: 1.2rem; font-weight: 900; color: var(--yellow); margin-top: 0.85rem; }
+
+/* ===== VISA PREDICTOR ===== */
+#visa { background: var(--warm-white); }
+
+.visa-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; max-width: 1000px; margin-top: 2rem; }
+@media (max-width: 768px) { .visa-wrap { grid-template-columns: 1fr; } }
+
+.visa-img-col { position: relative; border-radius: 1.5rem; overflow: hidden; height: 450px; }
+.visa-img-col img { width: 100%; height: 100%; object-fit: cover; }
+.visa-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(15,35,24,0.85) 0%, transparent 60%);
+  display: flex; align-items: flex-end; padding: 1.5rem;
+}
+
+.visa-tool {
+  background: #fff; border-radius: 1.5rem; padding: 2rem;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.08); border: 1px solid rgba(0,0,0,0.04);
+}
+.visa-q-label { font-size: 1rem; font-weight: 700; margin-bottom: 0.8rem; color: var(--forest-dark); }
+.visa-opts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.visa-opt {
+  padding: 0.45rem 1rem; border: 2px solid #e8e4de; border-radius: 2rem;
+  font-family: 'Outfit', sans-serif; font-size: 0.83rem; font-weight: 600;
+  cursor: pointer; transition: all 0.25s; background: #fff; color: var(--ink);
+}
+.visa-opt:hover { border-color: var(--forest); color: var(--forest); }
+.visa-opt.selected { background: var(--forest); border-color: var(--forest); color: #fff; }
+.visa-question { display: none; }
+.visa-question.active { display: block; }
+
+.v-progress-bar { height: 10px; background: #e8e4de; border-radius: 5px; overflow: hidden; margin: 1.25rem 0 0.4rem; }
+.v-fill { height: 100%; border-radius: 5px; background: linear-gradient(90deg, var(--forest), var(--yellow)); transition: width 0.8s cubic-bezier(0.34,1,0.64,1); width: 0; }
+.visa-result { display: none; text-align: center; padding: 1rem 0; }
+.v-pct { font-size: 4rem; font-weight: 900; color: var(--forest-dark); line-height: 1; }
+
+/* ===== ITINERARY ===== */
+#itinerary { background: var(--forest); color: #fff; padding-bottom: 2rem; }
+
+.timeline-outer { overflow-x: auto; padding-bottom: 1.25rem; cursor: grab; -webkit-overflow-scrolling: touch; margin-top: 2rem; }
+.timeline-outer:active { cursor: grabbing; }
+.timeline-inner { display: flex; gap: 0; width: max-content; }
+
+.t-day {
+  width: 280px; flex-shrink: 0; padding: 1.75rem;
+  border-right: 1px solid rgba(255,255,255,0.08); position: relative; overflow: hidden;
+}
+.t-day-img { position: absolute; inset: 0; opacity: 0.12; }
+.t-day-img img { width: 100%; height: 100%; object-fit: cover; }
+.t-num { font-size: 4.5rem; font-weight: 900; color: rgba(255,255,255,0.04); position: absolute; top: 0.5rem; right: 0.75rem; line-height: 1; }
+.t-label { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: var(--yellow); margin-bottom: 0.4rem; position: relative; z-index: 1; }
+.t-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 1rem; position: relative; z-index: 1; line-height: 1.2; }
+.t-events { list-style: none; position: relative; z-index: 1; }
+.t-event { display: flex; gap: 0.65rem; margin-bottom: 0.65rem; align-items: flex-start; }
+.t-time { font-size: 0.65rem; font-weight: 700; color: var(--clay-light); width: 42px; flex-shrink: 0; padding-top: 0.1rem; }
+.t-name { font-size: 0.82rem; color: rgba(255,255,255,0.65); line-height: 1.4; }
+
+.t-cta {
+  width: 260px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(234,179,8,0.06); border-left: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ===== JOURNEY BUILDER ===== */
+#builder { background: var(--cream); }
+
+.wizard {
+  max-width: 680px; background: #fff; border-radius: 1.5rem;
+  padding: 2.25rem; margin-top: 2rem;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.09); border: 1px solid rgba(0,0,0,0.04);
+}
+.w-steps { display: flex; gap: 0.5rem; margin-bottom: 2rem; }
+.w-dot { flex: 1; height: 4px; border-radius: 2px; background: #e8e4de; transition: background 0.4s; }
+.w-dot.done { background: var(--forest); }
+.w-dot.active { background: var(--yellow); }
+.w-panel { display: none; }
+.w-panel.active { display: block; }
+.w-title { font-size: 1.4rem; font-weight: 800; color: var(--forest-dark); margin-bottom: 0.3rem; }
+.w-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.4rem; }
+.w-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-bottom: 1.4rem; }
+@media (max-width: 480px) { .w-opts { grid-template-columns: 1fr; } }
+.w-opt {
+  padding: 0.9rem; border: 2px solid #e8e4de; border-radius: 1rem;
+  cursor: pointer; transition: all 0.25s; text-align: center;
+  font-family: 'Outfit', sans-serif; background: #fff;
+}
+.w-opt:hover { border-color: var(--forest); background: rgba(30,63,50,0.03); }
+.w-opt.selected { border-color: var(--forest); background: rgba(30,63,50,0.06); box-shadow: 0 0 0 3px rgba(30,63,50,0.08); }
+.w-opt-icon { font-size: 1.7rem; display: block; margin-bottom: 0.25rem; }
+.w-opt-label { font-size: 0.82rem; font-weight: 600; color: var(--ink); }
+.budget-slider {
+  width: 100%; -webkit-appearance: none; height: 6px; border-radius: 3px;
+  background: linear-gradient(to right, var(--forest) var(--pct,25%), #e8e4de var(--pct,25%));
+  outline: none; margin: 1.1rem 0;
+}
+.budget-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--forest); cursor: pointer; border: 3px solid #fff;
+  box-shadow: 0 2px 10px rgba(30,63,50,0.35); transition: transform 0.2s;
+}
+.budget-slider::-webkit-slider-thumb:hover { transform: scale(1.2); }
+.budget-disp { font-size: 2.2rem; font-weight: 900; color: var(--clay); margin-top: 0.25rem; }
+.w-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 1.4rem; }
+.w-btn {
+  padding: 0.7rem 1.75rem; border-radius: 3rem;
+  font-family: 'Outfit', sans-serif; font-size: 0.88rem; font-weight: 700;
+  cursor: pointer; transition: all 0.3s; border: none;
+}
+.w-btn-primary { background: var(--forest); color: #fff; box-shadow: 0 4px 16px rgba(30,63,50,0.25); }
+.w-btn-primary:hover { background: var(--forest-light); transform: translateY(-2px); }
+.w-btn-ghost { background: transparent; color: var(--muted); border: 2px solid #e8e4de; }
+.w-btn-ghost:hover { border-color: #ccc; }
+.w-summary { background: var(--forest-dark); color: #fff; border-radius: 1rem; padding: 1.4rem; margin-top: 0.75rem; }
+.s-row { display: flex; justify-content: space-between; padding: 0.45rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.88rem; }
+.s-row:last-child { border-bottom: none; }
+.s-k { color: rgba(255,255,255,0.45); }
+.s-v { font-weight: 700; }
+
+/* ===== VISA COUNTRIES ===== */
+#visa-countries { background: var(--cream); min-height: auto; padding: 4rem 3rem 4rem 5.5rem; }
+@media (max-width: 768px) { #visa-countries { padding: 4rem 1.25rem; } }
+
+.v-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px,1fr)); gap: 0.8rem; margin-top: 2rem; max-width: 960px; }
+.v-card {
+  background: #fff; border-radius: 1rem; padding: 1.1rem;
+  display: flex; align-items: center; gap: 0.85rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05); transition: all 0.3s ease; cursor: pointer;
+  border: 1px solid rgba(0,0,0,0.04);
+}
+.v-card:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+.v-flag { font-size: 1.9rem; }
+.v-name { font-weight: 700; font-size: 0.88rem; color: var(--ink); }
+.v-type { font-size: 0.7rem; color: var(--muted); margin-top: 0.05rem; }
+.badge-easy { display: inline-block; padding: 0.12rem 0.5rem; border-radius: 2rem; font-size: 0.62rem; font-weight: 700; margin-top: 0.3rem; background: #dcfce7; color: #16a34a; }
+.badge-med { background: #fef3c7; color: #d97706; display: inline-block; padding: 0.12rem 0.5rem; border-radius: 2rem; font-size: 0.62rem; font-weight: 700; margin-top: 0.3rem; }
+.badge-hard { background: #fee2e2; color: #dc2626; display: inline-block; padding: 0.12rem 0.5rem; border-radius: 2rem; font-size: 0.62rem; font-weight: 700; margin-top: 0.3rem; }
+
+/* ===== SONAR BANGLA ===== */
+#domestic { background: var(--forest); color: #fff; }
+
+.domestic-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-top: 2.25rem; max-width: 1000px; }
+@media (max-width: 900px) { .domestic-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .domestic-grid { grid-template-columns: 1fr; } }
+
+.d-card {
+  border-radius: 1.2rem; overflow: hidden;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  transition: all 0.35s ease; cursor: pointer;
+}
+.d-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.35); border-color: rgba(255,255,255,0.2); }
+.d-card-img { height: 175px; position: relative; overflow: hidden; }
+.d-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; filter: saturate(1.1) brightness(0.85); }
+.d-card:hover .d-card-img img { transform: scale(1.08); }
+.d-card-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,35,24,0.7) 0%, transparent 60%); }
+.d-card-body { padding: 1.1rem 1.25rem; }
+.d-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
+.d-card p { font-size: 0.78rem; color: rgba(255,255,255,0.5); line-height: 1.5; }
+.d-price { font-size: 1rem; font-weight: 800; color: var(--yellow); margin-top: 0.65rem; }
+
+/* ===== TESTIMONIALS ===== */
+#testimonials { background: var(--warm-white); min-height: auto; padding: 5rem 3rem 5rem 5.5rem; }
+@media (max-width: 768px) { #testimonials { padding: 4rem 1.25rem; } }
+
+.testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.25rem; margin-top: 2.25rem; max-width: 980px; }
+@media (max-width: 768px) { .testi-grid { grid-template-columns: 1fr; } }
+
+.t-card {
+  background: #fff; border-radius: 1.2rem; padding: 1.5rem;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.06); border: 1px solid rgba(0,0,0,0.04);
+  transition: transform 0.3s ease;
+}
+.t-card:hover { transform: translateY(-4px); }
+.t-stars { color: var(--yellow); font-size: 0.85rem; margin-bottom: 0.75rem; letter-spacing: 0.05em; }
+.t-quote { font-size: 0.88rem; color: var(--muted); line-height: 1.65; margin-bottom: 1rem; font-style: italic; }
+.t-avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; margin-right: 0.6rem; }
+.t-author { font-size: 0.83rem; font-weight: 700; color: var(--forest-dark); }
+.t-loc { font-size: 0.72rem; color: var(--muted); }
+
+/* ===== CONTACT ===== */
+#contact {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--clay); color: #fff; min-height: 80vh;
+}
+.contact-bg-img { position: absolute; inset: 0; }
+.contact-bg-img img { width: 100%; height: 100%; object-fit: cover; opacity: 0.15; }
+.contact-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, var(--clay) 40%, rgba(196,106,72,0.7)); }
+.contact-inner { position: relative; z-index: 2; max-width: 680px; text-align: center; padding: 3rem 2rem; }
+.c-title { font-size: clamp(2.2rem,5vw,3.8rem); font-weight: 900; line-height: 1.05; margin-bottom: 1.2rem; }
+.c-title .italic { font-family: 'Playfair Display', serif; font-style: italic; }
+.c-sub { font-size: 1rem; opacity: 0.8; max-width: 480px; margin: 0 auto 2.25rem; line-height: 1.65; }
+.c-form { display: flex; gap: 0.7rem; max-width: 440px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
+.c-input {
+  flex: 1; min-width: 200px; padding: 0.8rem 1.25rem; border-radius: 3rem;
+  border: none; font-family: 'Outfit', sans-serif; font-size: 0.88rem;
+  outline: none; color: var(--ink); box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+.c-btn {
+  background: var(--forest-dark); color: #fff; border: none;
+  padding: 0.8rem 1.75rem; border-radius: 3rem;
+  font-family: 'Outfit', sans-serif; font-size: 0.88rem; font-weight: 700;
+  cursor: pointer; transition: all 0.3s; white-space: nowrap;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+.c-btn:hover { background: #000; transform: translateY(-2px); }
+.c-info { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-top: 2.5rem; font-size: 0.82rem; opacity: 0.75; }
+
+/* ===== FOOTER ===== */
+footer { background: var(--forest-dark); color: rgba(255,255,255,0.45); padding: 3rem 3rem 2rem 5.5rem; }
+@media (max-width: 768px) { footer { padding: 3rem 1.5rem 2rem; } }
+.f-logo { font-size: 1.75rem; font-weight: 900; color: #fff; margin-bottom: 0.4rem; }
+.f-logo span { color: var(--yellow); }
+.f-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 2.5rem; max-width: 960px; }
+@media (max-width: 768px) { .f-grid { grid-template-columns: 1fr; gap: 1.5rem; } }
+.f-h { font-weight: 700; color: rgba(255,255,255,0.8); font-size: 0.82rem; margin-bottom: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.f-link { display: block; font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-bottom: 0.4rem; cursor: pointer; transition: color 0.2s; }
+.f-link:hover { color: rgba(255,255,255,0.8); }
+.f-bottom { padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; font-size: 0.75rem; }
+
+/* ===== SCROLL ANIMATIONS ===== */
+.fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.fade-up.in { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<div id="loader">
+  <div class="loader-logo">Jinnat's <span>Travel</span></div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- SIDE DOCK -->
+<nav id="side-dock">
+  <div class="dock-item active" onclick="goTo('#hero')"><i class="ph-bold ph-house" style="font-size:1.05rem"></i><span class="dock-label">Home</span></div>
+  <div class="dock-item" onclick="goTo('#mood')"><i class="ph-bold ph-compass" style="font-size:1.05rem"></i><span class="dock-label">Find Your Vibe</span></div>
+  <div class="dock-item" onclick="goTo('#destinations')"><i class="ph-bold ph-map-trifold" style="font-size:1.05rem"></i><span class="dock-label">Destinations</span></div>
+  <div class="dock-item" onclick="goTo('#hajj')"><i class="ph-bold ph-moon-stars" style="font-size:1.05rem"></i><span class="dock-label">Hajj & Umrah</span></div>
+  <div class="dock-item" onclick="goTo('#visa')"><i class="ph-bold ph-seal-check" style="font-size:1.05rem"></i><span class="dock-label">Visa Predictor</span></div>
+  <div class="dock-item" onclick="goTo('#itinerary')"><i class="ph-bold ph-calendar-dots" style="font-size:1.05rem"></i><span class="dock-label">Itinerary</span></div>
+  <div class="dock-item" onclick="goTo('#builder')"><i class="ph-bold ph-magic-wand" style="font-size:1.05rem"></i><span class="dock-label">Trip Builder</span></div>
+  <div class="dock-item" onclick="goTo('#domestic')"><i class="ph-bold ph-flag" style="font-size:1.05rem"></i><span class="dock-label">Sonar Bangla</span></div>
+  <div class="dock-item" onclick="goTo('#contact')"><i class="ph-bold ph-phone" style="font-size:1.05rem"></i><span class="dock-label">Contact</span></div>
+</nav>
+
+<!-- BOTTOM PILL -->
+<nav id="bottom-pill">
+  <div class="pill-item active" onclick="goTo('#hero')"><i class="ph-bold ph-house"></i></div>
+  <div class="pill-item" onclick="goTo('#mood')"><i class="ph-bold ph-compass"></i></div>
+  <div class="pill-item" onclick="goTo('#destinations')"><i class="ph-bold ph-map-trifold"></i></div>
+  <div class="pill-item" onclick="goTo('#hajj')"><i class="ph-bold ph-moon-stars"></i></div>
+  <div class="pill-item" onclick="goTo('#visa')"><i class="ph-bold ph-seal-check"></i></div>
+  <div class="pill-item" onclick="goTo('#builder')"><i class="ph-bold ph-magic-wand"></i></div>
+  <div class="pill-item" onclick="goTo('#domestic')"><i class="ph-bold ph-flag"></i></div>
+  <div class="pill-item" onclick="goTo('#contact')"><i class="ph-bold ph-phone"></i></div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-noise"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-badge"><i class="ph-bold ph-star"></i> Bangladesh's Most Trusted Travel Partner</div>
+    <h1 class="hero-title">
+      Your Journey<br>
+      Starts With a<br>
+      <span class="italic-accent">Story.</span>
+    </h1>
+    <p class="hero-sub">From the Sundarbans to Saudi Arabia, from Cox's Bazar to the Maldives — Jinnat's Travel Firm crafts soul-deep experiences for Bangladeshi hearts.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="goTo('#builder')"><i class="ph-bold ph-magic-wand"></i> Build My Trip</button>
+      <button class="btn-dark" onclick="goTo('#mood')"><i class="ph-bold ph-compass"></i> Find My Vibe</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">12K+</div><div class="stat-label">Travellers</div></div>
+      <div><div class="stat-num">47</div><div class="stat-label">Countries</div></div>
+      <div><div class="stat-num">15yr</div><div class="stat-label">Experience</div></div>
+      <div><div class="stat-num">4.9★</div><div class="stat-label">Rating</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-img-main" src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=900&q=80&fit=crop" alt="Maldives overwater bungalow">
+    <div class="hero-img-overlay"></div>
+    <div class="hero-floating-card">
+      <img class="hero-card-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=120&q=80&fit=crop" alt="Cox's Bazar">
+      <div>
+        <div style="font-size:0.65rem;color:rgba(255,255,255,0.4);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.2rem;">Featured Package</div>
+        <div style="font-size:1rem;font-weight:800;color:#fff;">Cox's Bazar Escape</div>
+        <div style="font-size:0.78rem;color:rgba(255,255,255,0.5);">5 Days · All Inclusive</div>
+        <div style="font-size:1.15rem;font-weight:900;color:var(--yellow);margin-top:0.3rem;">৳ 18,500</div>
+      </div>
+      <div style="margin-left:auto;background:var(--yellow);color:var(--forest-dark);width:2rem;height:2rem;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;" onclick="goTo('#builder')">
+        <i class="ph-bold ph-arrow-right" style="font-size:0.9rem"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATUS BAR -->
+<div id="status-bar">
+  <div id="status-display" class="closed" style="display:flex;align-items:center;font-size:0.8rem;font-weight:600;">
+    <span class="status-pulse"></span>
+    <span id="status-text">Checking office hours…</span>
+  </div>
+  <div style="color:rgba(255,255,255,0.45);font-size:0.78rem;">
+    <i class="ph-bold ph-clock"></i> <span id="bd-time">--:--</span> &nbsp;·&nbsp; Dhaka, Bangladesh
+  </div>
+  <div style="color:rgba(255,255,255,0.45);font-size:0.78rem;">
+    <i class="ph-bold ph-whatsapp-logo"></i> +880 17-0000-0000
+  </div>
+</div>
+
+<!-- ===================== MOOD ===================== -->
+<section id="mood">
+  <div class="section-tag">✦ Mood Selector</div>
+  <h2 class="section-title fade-up">What's Your<br><span class="accent italic">Travel Vibe?</span></h2>
+  <p class="fade-up" style="color:var(--muted);margin-top:0.75rem;max-width:460px;font-size:0.92rem;line-height:1.65;">Pick a mood and we'll instantly match you with the perfect getaway.</p>
+
+  <div class="mood-chips fade-up">
+    <button class="mood-chip" id="chip-peace" onclick="selectMood('peace')"><i class="ph-bold ph-leaf"></i> Peace & Relaxation</button>
+    <button class="mood-chip" id="chip-adventure" onclick="selectMood('adventure')"><i class="ph-bold ph-mountains"></i> Wild Adventure</button>
+    <button class="mood-chip" id="chip-spiritual" onclick="selectMood('spiritual')"><i class="ph-bold ph-moon-stars"></i> Spiritual Journey</button>
+  </div>
+
+  <div class="mood-card fade-up" id="mood-card">
+    <div class="mood-card-img" id="mood-img-wrap">
+      <img id="mood-img" src="" alt="mood destination">
+    </div>
+    <div class="mood-card-body">
+      <div class="mood-tag" id="mood-tag"></div>
+      <div class="mood-title" id="mood-title"></div>
+      <div class="mood-desc" id="mood-desc"></div>
+      <div class="mood-price" id="mood-price"></div>
+      <button class="btn-primary" style="margin-top:1.25rem;background:var(--forest);" onclick="goTo('#builder')">
+        <i class="ph-bold ph-arrow-right"></i> Book This Trip
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DESTINATIONS ===================== -->
+<section id="destinations">
+  <div class="section-tag">✦ International Destinations</div>
+  <h2 class="section-title fade-up">Go Anywhere<br>Your <span class="accent italic">Heart</span> Calls</h2>
+
+  <div class="bento fade-up">
+    <!-- Maldives: large -->
+    <div class="bento-tile">
+      <span class="bento-badge">Most Popular</span>
+      <img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=800&q=80&fit=crop" alt="Maldives">
+      <div class="bento-shade"></div>
+      <div class="bento-info"><div class="bento-country">Maldives</div><div class="bento-price">From ৳ 65,000 · 5 Days</div></div>
+    </div>
+    <!-- Turkey -->
+    <div class="bento-tile">
+      <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=600&q=80&fit=crop" alt="Turkey">
+      <div class="bento-shade"></div>
+      <div class="bento-info"><div class="bento-country">Turkey</div><div class="bento-price">From ৳ 55,000 · 7 Days</div></div>
+    </div>
+    <!-- Dubai -->
+    <div class="bento-tile">
+      <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80&fit=crop" alt="Dubai">
+      <div class="bento-shade"></div>
+      <div class="bento-info"><div class="bento-country">Dubai</div><div class="bento-price">From ৳ 75,000 · 6 Days</div></div>
+    </div>
+    <!-- Thailand: wide -->
+    <div class="bento-tile">
+      <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=800&q=80&fit=crop" alt="Thailand">
+      <div class="bento-shade"></div>
+      <div class="bento-info"><div class="bento-country">Thailand</div><div class="bento-price">From ৳ 38,000 · 5 Days</div></div>
+    </div>
+    <!-- Singapore -->
+    <div class="bento-tile">
+      <img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=600&q=80&fit=crop" alt="Singapore">
+      <div class="bento-shade"></div>
+      <div class="bento-info"><div class="bento-country">Singapore</div><div class="bento-price">From ৳ 48,000 · 4 Days</div></div>
+    </div>
+    <!-- Malaysia -->
+    <div class="bento-tile">
+      <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=600&q=80&fit=crop" alt="Malaysia">
+      <div class="bento-shade"></div>
+      <div class="bento-info"><div class="bento-country">Malaysia</div><div class="bento-price">From ৳ 42,000 · 5 Days</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HAJJ & UMRAH ===================== -->
+<section id="hajj">
+  <div class="hajj-hero-img"><img src="https://images.unsplash.com/photo-1585036156171-384164a8c675?w=800&q=80&fit=crop" alt="Mecca"></div>
+  <div style="position:relative;z-index:2;">
+    <div class="section-tag" style="color:var(--yellow);background:rgba(234,179,8,0.1);border-color:rgba(234,179,8,0.2);">✦ Sacred Journeys</div>
+    <h2 class="section-title fade-up" style="color:#fff;">Hajj &amp; Umrah<br><span style="color:var(--yellow);" class="italic">Packages</span></h2>
+    <p class="fade-up" style="color:rgba(255,255,255,0.45);margin-top:0.75rem;max-width:480px;font-size:0.92rem;line-height:1.65;">Govt-approved packages with Bangla-speaking guides, halal meals, and BD passport support throughout.</p>
+
+    <div class="hajj-grid fade-up">
+      <div class="hajj-card">
+        <img class="hajj-card-img" src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?w=600&q=80&fit=crop" alt="Umrah Economy">
+        <div class="hajj-card-body">
+          <div class="hajj-icon"><i class="ph-bold ph-moon-stars" style="color:var(--yellow)"></i></div>
+          <h3>Economy Umrah</h3>
+          <p>15 days · Makkah & Madinah · Shared accommodation · Full Bangla guidance</p>
+          <div class="hajj-price">৳ 95,000</div>
+          <button class="btn-primary" style="margin-top:1rem;font-size:0.8rem;padding:0.6rem 1.3rem;">Book Now</button>
+        </div>
+      </div>
+      <div class="hajj-card">
+        <img class="hajj-card-img" src="https://images.unsplash.com/photo-1564769625392-651b89c75a05?w=600&q=80&fit=crop" alt="Premium Umrah">
+        <div class="hajj-card-body">
+          <div class="hajj-icon"><i class="ph-bold ph-star" style="color:var(--yellow)"></i></div>
+          <h3>Premium Umrah</h3>
+          <p>20 days · 5-star hotels · Private transfers · Exclusive Bangla group</p>
+          <div class="hajj-price">৳ 1,75,000</div>
+          <button class="btn-primary" style="margin-top:1rem;font-size:0.8rem;padding:0.6rem 1.3rem;">Book Now</button>
+        </div>
+      </div>
+      <div class="hajj-card">
+        <img class="hajj-card-img" src="https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?w=600&q=80&fit=crop" alt="Hajj Package">
+        <div class="hajj-card-body">
+          <div class="hajj-icon"><i class="ph-bold ph-mosque" style="color:var(--yellow)"></i></div>
+          <h3>Hajj Package 2025</h3>
+          <p>Govt quota · Mina tents · Full ziyarat program · Registration support</p>
+          <div class="hajj-price">৳ 4,50,000</div>
+          <button class="btn-primary" style="margin-top:1rem;font-size:0.8rem;padding:0.6rem 1.3rem;">Register</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="fade-up" style="margin-top:1.75rem;background:rgba(234,179,8,0.08);border:1px solid rgba(234,179,8,0.18);border-radius:1rem;padding:1.1rem 1.4rem;max-width:560px;display:flex;align-items:center;gap:1rem;">
+      <i class="ph-bold ph-shield-check" style="font-size:1.8rem;color:var(--yellow);flex-shrink:0"></i>
+      <div>
+        <div style="font-weight:700;font-size:0.9rem;">IATA &amp; Hajj Ministry Certified</div>
+        <div style="font-size:0.78rem;color:rgba(255,255,255,0.45);margin-top:0.2rem;">Full legal documentation for BD passport holders guaranteed.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VISA PREDICTOR ===================== -->
+<section id="visa">
+  <div class="section-tag">✦ AI Visa Tool</div>
+  <h2 class="section-title fade-up">Visa Success<br><span class="accent italic">Predictor</span></h2>
+  <p class="fade-up" style="color:var(--muted);margin-top:0.75rem;max-width:460px;font-size:0.92rem;line-height:1.65;">Answer 4 quick questions and see your estimated approval probability for your BD passport.</p>
+
+  <div class="visa-wrap">
+    <div class="visa-img-col fade-up">
+      <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80&fit=crop" alt="Travel Documents">
+      <div class="visa-img-overlay">
+        <div>
+          <div style="font-size:0.68rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.4rem;">We have processed</div>
+          <div style="font-size:2rem;font-weight:900;color:#fff;line-height:1;">3,400+</div>
+          <div style="font-size:0.85rem;color:rgba(255,255,255,0.6);">successful visas for BD passports</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="visa-tool fade-up">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.4rem;">
+        <span style="font-weight:700;font-size:0.85rem;color:var(--muted);">Question <span id="visa-q-num">1</span> of 4</span>
+        <div style="display:flex;gap:0.35rem;">
+          <div id="vd1" style="width:9px;height:9px;border-radius:50%;background:var(--yellow)"></div>
+          <div id="vd2" style="width:9px;height:9px;border-radius:50%;background:#e8e4de"></div>
+          <div id="vd3" style="width:9px;height:9px;border-radius:50%;background:#e8e4de"></div>
+          <div id="vd4" style="width:9px;height:9px;border-radius:50%;background:#e8e4de"></div>
+        </div>
+      </div>
+
+      <div class="visa-question active" id="vq1">
+        <div class="visa-q-label">Which country are you applying for?</div>
+        <div class="visa-opts">
+          <button class="visa-opt" onclick="pickVisa(this,'q1',85)">🇲🇻 Maldives</button>
+          <button class="visa-opt" onclick="pickVisa(this,'q1',80)">🇲🇾 Malaysia</button>
+          <button class="visa-opt" onclick="pickVisa(this,'q1',75)">🇦🇪 UAE</button>
+          <button class="visa-opt" onclick="pickVisa(this,'q1',70)">🇸🇬 Singapore</button>
+          <button class="visa-opt" onclick="pickVisa(this,'q1',60)">🇬🇧 UK</button>
+          <button class="visa-opt" onclick="pickVisa(this,'q1',55)">🇺🇸 USA</button>
+        </div>
+      </div>
+      <div class="visa-question" id="vq2">
+        <div class="visa-q-label">What is your travel purpose?</div>
+        <div class="visa-opts">
+          <button class="visa-opt" onclick="pickVisa(this,'q2',10)">🏖️ Tourism</button>
+          <button class="visa-opt" onclick="pickVisa(this,'q2',8)">👨‍👩‍👧 Family Visit</button>
+          <button class="visa-opt" onclick="pickVisa(this,'q2',5)">💼 Business</button>
+          <button class="visa-opt" onclick="pickVisa(this,'q2',9)">🕌 Pilgrimage</button>
+        </div>
+      </div>
+      <div class="visa-question" id="vq3">
+        <div class="visa-q-label">Valid bank solvency (6+ months)?</div>
+        <div class="visa-opts">
+          <button class="visa-opt" onclick="pickVisa(this,'q3',10)">✅ Yes, full history</button>
+          <button class="visa-opt" onclick="pickVisa(this,'q3',5)">⚠️ Partial history</button>
+          <button class="visa-opt" onclick="pickVisa(this,'q3',0)">❌ No</button>
+        </div>
+      </div>
+      <div class="visa-question" id="vq4">
+        <div class="visa-q-label">Previous international travel?</div>
+        <div class="visa-opts">
+          <button class="visa-opt" onclick="finalVisa(this,8)">✈️ Europe / USA / Canada</button>
+          <button class="visa-opt" onclick="finalVisa(this,5)">🌏 Asia / Middle East</button>
+          <button class="visa-opt" onclick="finalVisa(this,0)">🆕 First trip abroad</button>
+        </div>
+      </div>
+
+      <div class="visa-result" id="visa-result">
+        <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--muted);margin-bottom:0.4rem;">Estimated Approval Chance</div>
+        <div class="v-pct" id="v-pct-txt">0%</div>
+        <div class="v-progress-bar"><div class="v-fill" id="v-fill"></div></div>
+        <div id="v-verdict" style="font-size:0.92rem;font-weight:600;margin-top:0.5rem;"></div>
+        <p style="font-size:0.75rem;color:var(--muted);margin-top:0.4rem;font-style:italic;">*Estimate only. Embassy discretion applies.</p>
+        <button class="btn-primary" style="margin-top:1.25rem;background:var(--forest);" onclick="resetVisa()">
+          <i class="ph-bold ph-arrow-counter-clockwise"></i> Try Another
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ITINERARY ===================== -->
+<section id="itinerary" style="padding-bottom:2.5rem;">
+  <div class="section-tag" style="color:var(--yellow);background:rgba(234,179,8,0.1);border-color:rgba(234,179,8,0.2);">✦ Sample Itinerary</div>
+  <h2 class="section-title fade-up" style="color:#fff;">Cox's Bazar<br><span style="color:var(--clay-light);" class="italic">4-Day Journey</span></h2>
+  <p class="fade-up" style="color:rgba(255,255,255,0.35);margin-top:0.5rem;font-size:0.85rem;">← Drag or scroll to explore the full itinerary →</p>
+
+  <div class="timeline-outer" id="t-scroll">
+    <div class="timeline-inner">
+      <div class="t-day">
+        <div class="t-day-img"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=60&fit=crop" alt="day1"></div>
+        <div class="t-num">01</div>
+        <div class="t-label">Day One</div>
+        <div class="t-title">Arrival &amp; First Sunset</div>
+        <ul class="t-events">
+          <li class="t-event"><span class="t-time">10:00</span><span class="t-name">Depart Dhaka by AC Bus from Sayedabad</span></li>
+          <li class="t-event"><span class="t-time">18:30</span><span class="t-name">Check-in at beachfront hotel</span></li>
+          <li class="t-event"><span class="t-time">19:00</span><span class="t-name">Evening walk on Laboni Beach</span></li>
+          <li class="t-event"><span class="t-time">20:30</span><span class="t-name">Welcome seafood dinner</span></li>
+        </ul>
+      </div>
+      <div class="t-day">
+        <div class="t-day-img"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=60&fit=crop" alt="day2"></div>
+        <div class="t-num">02</div>
+        <div class="t-label">Day Two</div>
+        <div class="t-title">Inani &amp; Marine Drive</div>
+        <ul class="t-events">
+          <li class="t-event"><span class="t-time">06:00</span><span class="t-name">Sunrise at the beach</span></li>
+          <li class="t-event"><span class="t-time">09:00</span><span class="t-name">Marine Drive scenic road trip</span></li>
+          <li class="t-event"><span class="t-time">11:00</span><span class="t-name">Inani Beach coral reef walk</span></li>
+          <li class="t-event"><span class="t-time">15:00</span><span class="t-name">Himchori waterfall hike</span></li>
+          <li class="t-event"><span class="t-time">19:00</span><span class="t-name">Local market &amp; street food</span></li>
+        </ul>
+      </div>
+      <div class="t-day">
+        <div class="t-day-img"><img src="https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=400&q=60&fit=crop" alt="day3"></div>
+        <div class="t-num">03</div>
+        <div class="t-label">Day Three</div>
+        <div class="t-title">Teknaf &amp; Maheshkhali</div>
+        <ul class="t-events">
+          <li class="t-event"><span class="t-time">07:00</span><span class="t-name">Boat ride to Maheshkhali Island</span></li>
+          <li class="t-event"><span class="t-time">10:00</span><span class="t-name">Adinath Temple visit</span></li>
+          <li class="t-event"><span class="t-time">14:00</span><span class="t-name">Teknaf Wildlife Sanctuary drive</span></li>
+          <li class="t-event"><span class="t-time">17:30</span><span class="t-name">Bay of Bengal cruise &amp; sundowner</span></li>
+        </ul>
+      </div>
+      <div class="t-day" style="border-right:none;">
+        <div class="t-day-img"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=400&q=60&fit=crop" alt="day4"></div>
+        <div class="t-num">04</div>
+        <div class="t-label">Day Four</div>
+        <div class="t-title">Free Morning &amp; Return</div>
+        <ul class="t-events">
+          <li class="t-event"><span class="t-time">07:00</span><span class="t-name">Final sunrise swim or beach yoga</span></li>
+          <li class="t-event"><span class="t-time">09:30</span><span class="t-name">Souvenir shopping at bazaar</span></li>
+          <li class="t-event"><span class="t-time">11:00</span><span class="t-name">Checkout &amp; farewell brunch</span></li>
+          <li class="t-event"><span class="t-time">12:30</span><span class="t-name">Depart for Dhaka</span></li>
+        </ul>
+      </div>
+      <div class="t-cta">
+        <div style="text-align:center;padding:2rem;">
+          <div style="font-size:2.5rem;margin-bottom:0.75rem;">✈️</div>
+          <div style="font-size:1rem;font-weight:800;color:#fff;margin-bottom:0.35rem;">All Inclusive</div>
+          <div style="font-size:1.8rem;font-weight:900;color:var(--yellow);margin-bottom:0.5rem;">৳ 18,500</div>
+          <div style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin-bottom:1.25rem;">Per person · Hotel + Bus + Meals</div>
+          <button class="btn-primary" onclick="goTo('#builder')">Book This</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== JOURNEY BUILDER ===================== -->
+<section id="builder">
+  <div class="section-tag">✦ Trip Customizer</div>
+  <h2 class="section-title fade-up">Build Your<br><span class="accent italic">Dream Trip</span></h2>
+  <p class="fade-up" style="color:var(--muted);margin-top:0.75rem;max-width:440px;font-size:0.92rem;line-height:1.65;">Tell us a bit about yourself and we'll craft a personalised itinerary summary.</p>
+
+  <div class="wizard fade-up">
+    <div class="w-steps">
+      <div class="w-dot active" id="wd1"></div>
+      <div class="w-dot" id="wd2"></div>
+      <div class="w-dot" id="wd3"></div>
+      <div class="w-dot" id="wd4"></div>
+    </div>
+
+    <div class="w-panel active" id="wp1">
+      <div class="w-title">Who's Travelling?</div>
+      <div class="w-sub">Select everyone joining this trip</div>
+      <div class="w-opts">
+        <button class="w-opt" onclick="pickWiz(this,'who','Solo Traveller')"><span class="w-opt-icon">🧍</span><span class="w-opt-label">Solo</span></button>
+        <button class="w-opt" onclick="pickWiz(this,'who','Couple')"><span class="w-opt-icon">💑</span><span class="w-opt-label">Couple</span></button>
+        <button class="w-opt" onclick="pickWiz(this,'who','Family with Kids')"><span class="w-opt-icon">👨‍👩‍👧‍👦</span><span class="w-opt-label">Family</span></button>
+        <button class="w-opt" onclick="pickWiz(this,'who','Friends Group')"><span class="w-opt-icon">👯</span><span class="w-opt-label">Friends</span></button>
+      </div>
+      <div class="w-nav"><div></div><button class="w-btn w-btn-primary" onclick="wNext(2)">Next →</button></div>
+    </div>
+
+    <div class="w-panel" id="wp2">
+      <div class="w-title">When Do You Want to Go?</div>
+      <div class="w-sub">Choose your preferred travel season</div>
+      <div class="w-opts">
+        <button class="w-opt" onclick="pickWiz(this,'when','Winter (Nov–Feb)')"><span class="w-opt-icon">❄️</span><span class="w-opt-label">Winter</span></button>
+        <button class="w-opt" onclick="pickWiz(this,'when','Spring (Mar–May)')"><span class="w-opt-icon">🌸</span><span class="w-opt-label">Spring</span></button>
+        <button class="w-opt" onclick="pickWiz(this,'when','Monsoon (Jun–Sep)')"><span class="w-opt-icon">🌧️</span><span class="w-opt-label">Monsoon</span></button>
+        <button class="w-opt" onclick="pickWiz(this,'when','Autumn (Oct)')"><span class="w-opt-icon">🍂</span><span class="w-opt-label">Autumn</span></button>
+      </div>
+      <div class="w-nav"><button class="w-btn w-btn-ghost" onclick="wNext(1)">← Back</button><button class="w-btn w-btn-primary" onclick="wNext(3)">Next →</button></div>
+    </div>
+
+    <div class="w-panel" id="wp3">
+      <div class="w-title">What's Your Budget?</div>
+      <div class="w-sub">Per person, in Bangladeshi Taka</div>
+      <input type="range" class="budget-slider" id="bslider" min="10000" max="300000" step="5000" value="50000" oninput="updateBudget(this.value)">
+      <div class="budget-disp" id="bdisp">৳ 50,000</div>
+      <div id="blabel" style="font-size:0.8rem;color:var(--muted);margin-top:0.3rem;">Domestic/short-haul — great for Cox's Bazar or Sylhet</div>
+      <div class="w-nav" style="margin-top:1.75rem;"><button class="w-btn w-btn-ghost" onclick="wNext(2)">← Back</button><button class="w-btn w-btn-primary" onclick="wNext(4)">See Summary →</button></div>
+    </div>
+
+    <div class="w-panel" id="wp4">
+      <div class="w-title">Your Journey Summary ✨</div>
+      <div class="w-sub">Here's what we've crafted for you</div>
+      <div class="w-summary">
+        <div class="s-row"><span class="s-k">Travelling As</span><span class="s-v" id="s-who">—</span></div>
+        <div class="s-row"><span class="s-k">Travel Season</span><span class="s-v" id="s-when">—</span></div>
+        <div class="s-row"><span class="s-k">Budget Per Person</span><span class="s-v" id="s-budget">—</span></div>
+        <div class="s-row"><span class="s-k">Recommended Trip</span><span class="s-v" id="s-rec">—</span></div>
+      </div>
+      <button class="btn-primary" style="margin-top:1.4rem;background:var(--clay);width:100%;justify-content:center;" onclick="goTo('#contact')">
+        <i class="ph-bold ph-paper-plane-tilt"></i> Send Me This Itinerary
+      </button>
+      <button class="w-btn w-btn-ghost" style="margin-top:0.6rem;width:100%;justify-content:center;display:flex;" onclick="resetWizard()">Start Over</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VISA COUNTRIES ===================== -->
+<section id="visa-countries">
+  <div class="section-tag">✦ BD Passport Guide</div>
+  <h2 class="section-title fade-up">Easy Access<br><span class="accent italic">Countries</span></h2>
+  <p class="fade-up" style="color:var(--muted);margin-top:0.75rem;max-width:460px;font-size:0.92rem;line-height:1.65;">Countries where BD passport holders get on-arrival, e-visa, or easy sticker visas — we handle all documentation.</p>
+
+  <div class="v-grid fade-up">
+    <div class="v-card"><span class="v-flag">🇲🇻</span><div><div class="v-name">Maldives</div><div class="v-type">On Arrival</div><span class="badge-easy">Easy</span></div></div>
+    <div class="v-card"><span class="v-flag">🇳🇵</span><div><div class="v-name">Nepal</div><div class="v-type">On Arrival</div><span class="badge-easy">Easy</span></div></div>
+    <div class="v-card"><span class="v-flag">🇧🇭</span><div><div class="v-name">Bahrain</div><div class="v-type">E-Visa</div><span class="badge-easy">Easy</span></div></div>
+    <div class="v-card"><span class="v-flag">🇶🇦</span><div><div class="v-name">Qatar</div><div class="v-type">On Arrival</div><span class="badge-easy">Easy</span></div></div>
+    <div class="v-card"><span class="v-flag">🇲🇾</span><div><div class="v-name">Malaysia</div><div class="v-type">On Arrival</div><span class="badge-easy">Easy</span></div></div>
+    <div class="v-card"><span class="v-flag">🇮🇩</span><div><div class="v-name">Indonesia</div><div class="v-type">On Arrival</div><span class="badge-easy">Easy</span></div></div>
+    <div class="v-card"><span class="v-flag">🇹🇷</span><div><div class="v-name">Turkey</div><div class="v-type">E-Visa</div><span class="badge-med">Medium</span></div></div>
+    <div class="v-card"><span class="v-flag">🇹🇭</span><div><div class="v-name">Thailand</div><div class="v-type">Sticker Visa</div><span class="badge-med">Medium</span></div></div>
+    <div class="v-card"><span class="v-flag">🇦🇪</span><div><div class="v-name">UAE</div><div class="v-type">Sticker Visa</div><span class="badge-med">Medium</span></div></div>
+    <div class="v-card"><span class="v-flag">🇬🇧</span><div><div class="v-name">UK</div><div class="v-type">Sticker Visa</div><span class="badge-hard">Selective</span></div></div>
+    <div class="v-card"><span class="v-flag">🇺🇸</span><div><div class="v-name">USA</div><div class="v-type">Sticker Visa</div><span class="badge-hard">Selective</span></div></div>
+    <div class="v-card"><span class="v-flag">🇸🇬</span><div><div class="v-name">Singapore</div><div class="v-type">Sticker Visa</div><span class="badge-med">Medium</span></div></div>
+  </div>
+</section>
+
+<!-- ===================== SONAR BANGLA ===================== -->
+<section id="domestic">
+  <div class="section-tag" style="color:var(--yellow);background:rgba(234,179,8,0.1);border-color:rgba(234,179,8,0.2);">✦ Sonar Bangla Tours</div>
+  <h2 class="section-title fade-up" style="color:#fff;">Explore Our<br><span style="color:var(--clay-light);" class="italic">Beautiful Bangladesh</span></h2>
+  <p class="fade-up" style="color:rgba(255,255,255,0.45);margin-top:0.75rem;max-width:480px;font-size:0.92rem;line-height:1.65;">Discover the golden land — from mangroves to mountains, rivers to ruins.</p>
+
+  <div class="domestic-grid fade-up">
+    <div class="d-card">
+      <div class="d-card-img">
+        <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=600&q=80&fit=crop" alt="Sundarban">
+        <div class="d-card-shade"></div>
+      </div>
+      <div class="d-card-body">
+        <h3>🌿 Sundarban Safari</h3>
+        <p>3-day boat safari through the world's largest mangrove. Spot Bengal tigers, deer &amp; rare birds.</p>
+        <div class="d-price">৳ 8,500 / person</div>
+      </div>
+    </div>
+    <div class="d-card">
+      <div class="d-card-img">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80&fit=crop" alt="Cox's Bazar">
+        <div class="d-card-shade"></div>
+      </div>
+      <div class="d-card-body">
+        <h3>🏖️ Cox's Bazar Escape</h3>
+        <p>5 days at the world's longest natural sea beach. Hotels, Marine Drive, Inani &amp; Teknaf.</p>
+        <div class="d-price">৳ 12,000 / person</div>
+      </div>
+    </div>
+    <div class="d-card">
+      <div class="d-card-img">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80&fit=crop" alt="Sylhet tea">
+        <div class="d-card-shade"></div>
+      </div>
+      <div class="d-card-body">
+        <h3>🍵 Sylhet Tea Tours</h3>
+        <p>4 days in the rolling tea gardens. Ratargul swamp, Lalakhal river &amp; Jaflong stone beach.</p>
+        <div class="d-price">৳ 9,500 / person</div>
+      </div>
+    </div>
+    <div class="d-card">
+      <div class="d-card-img">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80&fit=crop" alt="Bagerhat mosque">
+        <div class="d-card-shade"></div>
+      </div>
+      <div class="d-card-body">
+        <h3>🏛️ Bagerhat Heritage</h3>
+        <p>2-day UNESCO World Heritage trip to the mosque city. Shat Gombuj &amp; Khan Jahan Ali's tomb.</p>
+        <div class="d-price">৳ 5,500 / person</div>
+      </div>
+    </div>
+    <div class="d-card">
+      <div class="d-card-img">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80&fit=crop" alt="Bandarban">
+        <div class="d-card-shade"></div>
+      </div>
+      <div class="d-card-body">
+        <h3>⛰️ Bandarban Highlands</h3>
+        <p>5 days trekking Keokradong, Boga Lake &amp; Chimbuk Hill. Tribal culture &amp; misty valleys.</p>
+        <div class="d-price">৳ 11,000 / person</div>
+      </div>
+    </div>
+    <div class="d-card">
+      <div class="d-card-img">
+        <img src="https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=600&q=80&fit=crop" alt="River boat">
+        <div class="d-card-shade"></div>
+      </div>
+      <div class="d-card-body">
+        <h3>⛴️ Rocket Steamer Cruise</h3>
+        <p>Overnight paddle steamer on the Padma. A living piece of Bengali heritage on the water.</p>
+        <div class="d-price">৳ 3,500 / person</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section id="testimonials">
+  <div class="section-tag">✦ Real Stories</div>
+  <h2 class="section-title fade-up">Voices from<br><span class="accent italic">Our Journeys</span></h2>
+
+  <div class="testi-grid fade-up">
+    <div class="t-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"Our Umrah trip was flawlessly organized. Bangla-speaking guide, halal food, everything arranged. We felt at home in Makkah."</p>
+      <div style="display:flex;align-items:center;">
+        <img class="t-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80&fit=crop&crop=face" alt="Raihan">
+        <div><div class="t-author">Md. Raihan Hossain</div><div class="t-loc">Chittagong · Umrah 2024</div></div>
+      </div>
+    </div>
+    <div class="t-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"The Maldives honeymoon was beyond our dreams. Jinnat's Travel handled every detail — from visa to candlelit sunset dinner."</p>
+      <div style="display:flex;align-items:center;">
+        <img class="t-avatar" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&q=80&fit=crop&crop=face" alt="Nusrat">
+        <div><div class="t-author">Nusrat & Farhan</div><div class="t-loc">Dhaka · Maldives 2024</div></div>
+      </div>
+    </div>
+    <div class="t-card">
+      <div class="t-stars">★★★★☆</div>
+      <p class="t-quote">"Booked the Sundarban safari for my family. The boat, the guide, the tigers — unforgettable. Our kids still talk about it."</p>
+      <div style="display:flex;align-items:center;">
+        <img class="t-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80&fit=crop&crop=face" alt="Shahnaz">
+        <div><div class="t-author">Shahnaz Parvin</div><div class="t-loc">Sylhet · Sundarban 2023</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact">
+  <div class="contact-bg-img"><img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1400&q=80&fit=crop" alt="Travel landscape"></div>
+  <div class="contact-overlay"></div>
+  <div class="contact-inner">
+    <div class="section-tag" style="color:rgba(255,255,255,0.75);background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.2);margin-bottom:1.25rem;">✦ Ready to Go?</div>
+    <h2 class="c-title">Let's Start<br>Your <span class="italic">Story.</span></h2>
+    <p class="c-sub">Drop your number or email and our travel experts will reach out within an hour during office hours.</p>
+    <div class="c-form">
+      <input type="text" class="c-input" placeholder="Your phone or email…">
+      <button class="c-btn"><i class="ph-bold ph-paper-plane-tilt"></i> Connect</button>
+    </div>
+    <div class="c-info">
+      <span><i class="ph-bold ph-whatsapp-logo"></i> +880 17-XXXX-XXXX</span>
+      <span><i class="ph-bold ph-envelope"></i> hello@jinnats.com.bd</span>
+      <span><i class="ph-bold ph-map-pin"></i> Gulshan-1, Dhaka</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="f-grid">
+    <div>
+      <div class="f-logo">Jinnat's <span>Travel</span></div>
+      <p style="font-size:0.8rem;max-width:280px;line-height:1.6;margin-top:0.5rem;">Bangladesh's most trusted travel partner since 2009. IATA certified. Hajj Ministry approved. Serving 12,000+ happy travellers.</p>
+      <div style="display:flex;gap:0.75rem;margin-top:1.25rem;">
+        <div style="width:2rem;height:2rem;border-radius:50%;background:var(--glass);border:1px solid var(--glass-border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='rgba(234,179,8,0.15)'" onmouseout="this.style.background='rgba(255,255,255,0.06)'"><i class="ph-bold ph-facebook-logo" style="font-size:0.85rem;color:rgba(255,255,255,0.5)"></i></div>
+        <div style="width:2rem;height:2rem;border-radius:50%;background:var(--glass);border:1px solid var(--glass-border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='rgba(234,179,8,0.15)'" onmouseout="this.style.background='rgba(255,255,255,0.06)'"><i class="ph-bold ph-instagram-logo" style="font-size:0.85rem;color:rgba(255,255,255,0.5)"></i></div>
+        <div style="width:2rem;height:2rem;border-radius:50%;background:var(--glass);border:1px solid var(--glass-border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='rgba(234,179,8,0.15)'" onmouseout="this.style.background='rgba(255,255,255,0.06)'"><i class="ph-bold ph-whatsapp-logo" style="font-size:0.85rem;color:rgba(255,255,255,0.5)"></i></div>
+      </div>
+    </div>
+    <div>
+      <div class="f-h">Services</div>
+      <span class="f-link">International Tours</span>
+      <span class="f-link">Hajj & Umrah</span>
+      <span class="f-link">Visa Processing</span>
+      <span class="f-link">Domestic Tours</span>
+      <span class="f-link">Honeymoon Packages</span>
+    </div>
+    <div>
+      <div class="f-h">Company</div>
+      <span class="f-link">About Us</span>
+      <span class="f-link">Our Team</span>
+      <span class="f-link">Careers</span>
+      <span class="f-link">Press</span>
+      <span class="f-link">Blog</span>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <span>© 2025 Jinnat's Travel Firm Bangladesh. All rights reserved.</span>
+    <span>IATA Agent · Hajj Ministry Reg. · ATAB Member</span>
+  </div>
+</footer>
+
+<script>
+// ===== LOADER =====
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 1900);
+});
+
+// ===== SMOOTH SCROLL =====
+function goTo(sel) {
+  const el = document.querySelector(sel);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ===== ACTIVE DOCK =====
+const SECS = ['hero','mood','destinations','hajj','visa','itinerary','builder','domestic','contact'];
+const dItems = document.querySelectorAll('.dock-item');
+const pItems = document.querySelectorAll('.pill-item');
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const i = SECS.indexOf(e.target.id);
+      if (i === -1) return;
+      dItems.forEach((d,j) => d.classList.toggle('active', j===i));
+      pItems.forEach((d,j) => d.classList.toggle('active', j===i));
+    }
+  });
+}, { threshold: 0.3 });
+
+SECS.forEach(id => { const el = document.getElementById(id); if(el) io.observe(el); });
+
+// ===== FADE-UP ON SCROLL =====
+const fuObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.fade-up').forEach(el => fuObs.observe(el));
+
+// ===== BD TIME =====
+function updateTime() {
+  const bd = new Date().toLocaleString('en-US', { timeZone: 'Asia/Dhaka' });
+  const t = new Date(bd);
+  const h = t.getHours(), m = t.getMinutes().toString().padStart(2,'0');
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  document.getElementById('bd-time').textContent = `${(h%12)||12}:${m} ${ampm}`;
+  const sd = document.getElementById('status-display');
+  const st = document.getElementById('status-text');
+  if (h >= 9 && h < 18) {
+    sd.className = 'open';
+    st.innerHTML = '<span class="status-pulse"></span>Open & Caffeinated ☕ — We\'re here!';
+  } else if (h >= 18 && h < 22) {
+    sd.className = 'closed';
+    st.innerHTML = '<span class="status-pulse"></span>Closing Soon — WhatsApp us for quick replies';
+  } else {
+    sd.className = 'closed';
+    st.innerHTML = '<span class="status-pulse"></span>Dreaming of Travel 🌙 — Opens at 9 AM BD Time';
+  }
+}
+updateTime(); setInterval(updateTime, 60000);
+
+// ===== MOOD SELECTOR =====
+const moodData = {
+  peace: {
+    img: 'https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=700&q=80&fit=crop',
+    tag: '🕊️ Peace & Serenity', tagColor: '#1e3f32',
+    title: 'Maldives Serenity Package',
+    desc: '7 days of pure peace. Overwater bungalow, crystalline lagoons, sunrise yoga, and absolute silence from the world.',
+    price: '৳ 65,000 <small>per person · 7 days</small>'
+  },
+  adventure: {
+    img: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700&q=80&fit=crop',
+    tag: '⛰️ Wild Adventure', tagColor: '#c46a48',
+    title: 'Bandarban Highland Trek',
+    desc: 'Conquer Keokradong, navigate jungle trails, camp by Boga Lake, and meet the vibrant hill tribes of Bangladesh.',
+    price: '৳ 11,000 <small>per person · 5 days</small>'
+  },
+  spiritual: {
+    img: 'https://images.unsplash.com/photo-1585036156171-384164a8c675?w=700&q=80&fit=crop',
+    tag: '🕌 Spiritual Journey', tagColor: '#8a6500',
+    title: 'Umrah Premium Package',
+    desc: '20 nights in 5-star hotels in Makkah & Madinah. Bangla-speaking guide, full ziyarat schedule, and halal dining.',
+    price: '৳ 1,75,000 <small>per person · 20 days</small>'
+  }
+};
+
+function selectMood(type) {
+  ['peace','adventure','spiritual'].forEach(m => {
+    document.getElementById('chip-'+m).className = 'mood-chip';
+  });
+  document.getElementById('chip-'+type).className = 'mood-chip active-'+type;
+  const card = document.getElementById('mood-card');
+  card.classList.remove('visible');
+  const d = moodData[type];
+  setTimeout(() => {
+    document.getElementById('mood-img').src = d.img;
+    document.getElementById('mood-tag').textContent = d.tag;
+    document.getElementById('mood-tag').style.color = d.tagColor;
+    document.getElementById('mood-title').textContent = d.title;
+    document.getElementById('mood-desc').textContent = d.desc;
+    document.getElementById('mood-price').innerHTML = d.price;
+    card.classList.add('visible');
+  }, 120);
+}
+selectMood('peace');
+
+// ===== VISA PREDICTOR =====
+let vScores = { q1:0, q2:0, q3:0, q4:0 };
+let vStep = 1;
+
+function pickVisa(btn, q, score) {
+  btn.closest('.visa-opts').querySelectorAll('.visa-opt').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  vScores[q] = score;
+  setTimeout(() => {
+    if (vStep < 4) {
+      document.getElementById('vq'+vStep).classList.remove('active');
+      vStep++;
+      document.getElementById('vq'+vStep).classList.add('active');
+      document.getElementById('visa-q-num').textContent = vStep;
+      for(let i=1;i<=4;i++) {
+        document.getElementById('vd'+i).style.background = i<vStep?'var(--forest)':(i===vStep?'var(--yellow)':'#e8e4de');
+      }
+    }
+  }, 380);
+}
+
+function finalVisa(btn, score) {
+  btn.closest('.visa-opts').querySelectorAll('.visa-opt').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  vScores.q4 = score;
+  setTimeout(() => {
+    const total = Math.min(100, vScores.q1 + vScores.q2 + vScores.q3 + vScores.q4);
+    document.getElementById('vq4').classList.remove('active');
+    document.getElementById('visa-result').style.display = 'block';
+    let verdict, color;
+    if (total>=80) { verdict='🎉 Strong Profile! High chance of approval.'; color='#16a34a'; }
+    else if (total>=60) { verdict='✅ Good Profile. Likely with strong documents.'; color='#d97706'; }
+    else if (total>=40) { verdict='⚠️ Moderate. We can help strengthen your application.'; color='#c46a48'; }
+    else { verdict='🛡️ Challenging but possible. Consult our visa expert.'; color='#dc2626'; }
+    document.getElementById('v-verdict').textContent = verdict;
+    document.getElementById('v-verdict').style.color = color;
+    document.getElementById('v-pct-txt').textContent = total + '%';
+    setTimeout(() => { document.getElementById('v-fill').style.width = total + '%'; }, 200);
+  }, 380);
+}
+
+function resetVisa() {
+  vScores = {q1:0,q2:0,q3:0,q4:0}; vStep=1;
+  document.querySelectorAll('.visa-question').forEach(q=>q.classList.remove('active'));
+  document.getElementById('vq1').classList.add('active');
+  document.getElementById('visa-result').style.display='none';
+  document.getElementById('v-fill').style.width='0%';
+  document.getElementById('visa-q-num').textContent='1';
+  for(let i=1;i<=4;i++) {
+    document.getElementById('vd'+i).style.background = i===1?'var(--yellow)':'#e8e4de';
+    const q=document.getElementById('vq'+i);
+    if(q) q.querySelectorAll('.visa-opt').forEach(b=>b.classList.remove('selected'));
+  }
+}
+
+// ===== TIMELINE DRAG =====
+const ts = document.getElementById('t-scroll');
+let tDown=false, tStartX, tScrollLeft;
+ts.addEventListener('mousedown', e => { tDown=true; ts.style.cursor='grabbing'; tStartX=e.pageX-ts.offsetLeft; tScrollLeft=ts.scrollLeft; });
+ts.addEventListener('mouseleave', ()=>{ tDown=false; ts.style.cursor='grab'; });
+ts.addEventListener('mouseup', ()=>{ tDown=false; ts.style.cursor='grab'; });
+ts.addEventListener('mousemove', e => { if(!tDown) return; e.preventDefault(); ts.scrollLeft=tScrollLeft-(e.pageX-ts.offsetLeft-tStartX)*1.5; });
+
+// ===== WIZARD =====
+let wData = { who:null, when:null, budget:50000 };
+
+function pickWiz(btn, key, val) {
+  btn.closest('.w-opts').querySelectorAll('.w-opt').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  wData[key] = val;
+}
+
+function wNext(step) {
+  document.querySelectorAll('.w-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('wp'+step).classList.add('active');
+  for(let i=1;i<=4;i++) {
+    const d=document.getElementById('wd'+i);
+    d.className = 'w-dot' + (i<step?' done':(i===step?' active':''));
+  }
+  if(step===4) buildSum();
+}
+
+function buildSum() {
+  const b = wData.budget;
+  let rec;
+  if(b<20000) rec="Cox's Bazar or Sylhet Weekend";
+  else if(b<50000) rec="Sundarban Safari or Bandarban Trek";
+  else if(b<100000) rec="Malaysia or Thailand Getaway";
+  else if(b<200000) rec="Turkey, UAE, or Premium Umrah";
+  else rec="Maldives or Europe Premium";
+  document.getElementById('s-who').textContent = wData.who||'—';
+  document.getElementById('s-when').textContent = wData.when||'—';
+  document.getElementById('s-budget').textContent = '৳ '+parseInt(wData.budget).toLocaleString();
+  document.getElementById('s-rec').textContent = rec;
+}
+
+function updateBudget(val) {
+  wData.budget = val;
+  document.getElementById('bdisp').textContent = '৳ '+parseInt(val).toLocaleString();
+  const pct = ((val-10000)/(300000-10000)*100).toFixed(1);
+  document.getElementById('bslider').style.setProperty('--pct', pct+'%');
+  let label;
+  if(val<20000) label='Budget-friendly — great for domestic short trips';
+  else if(val<50000) label="Domestic/short-haul — Cox's Bazar or Sylhet";
+  else if(val<100000) label='Mid-range — Southeast Asia is perfect';
+  else if(val<200000) label='Premium — Middle East or South Asian gems';
+  else label='Luxury — the world is your oyster 🌍';
+  document.getElementById('blabel').textContent = label;
+}
+
+// Init slider track
+updateBudget(50000);
+
+function resetWizard() {
+  wData = {who:null,when:null,budget:50000};
+  document.querySelectorAll('.w-opt').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('bslider').value=50000;
+  updateBudget(50000);
+  wNext(1);
+}
+</script>
+</body>
+</html>
